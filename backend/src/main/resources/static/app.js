@@ -49,6 +49,26 @@
       target.append(ul);
     }
     if (r.hosts?.length) target.append(el("p", { class: "small muted" }, "Domains found: ", el("code", { text: r.hosts.join(", ") })));
+
+    const c = r.containment;
+    if (c && c.actions.length) {
+      const box = el("div", { class: "contain" }, el("h4", { text: "🛡️ " + c.headline }));
+      if (c.blockedHosts.length) {
+        box.append(el("p", { class: "small" }, "Blocked locally: ", el("code", { text: c.blockedHosts.join(", ") }),
+          " — ", el("a", { href: "/api/v1/blocklist", text: "download blocklist" })));
+      }
+      const ul = el("ul", { class: "actions" });
+      const MODE = { AUTOMATIC_LOCAL: "Auto · this device", NEEDS_CONFIRMATION: "Needs your OK", GUIDANCE: "Do this" };
+      for (const a of c.actions) {
+        ul.append(el("li", {},
+          el("div", {}, el("span", { class: "amode m-" + a.mode, text: MODE[a.mode] || a.mode }), el("strong", { text: " " + a.title })),
+          el("div", { class: "small", text: a.detail }),
+          el("div", { class: "meta", text: "Scope: " + a.scope })));
+      }
+      box.append(ul);
+      box.append(el("p", { class: "meta boundary", text: c.boundary }));
+      target.append(box);
+    }
     const lim = el("ul", { class: "limits" });
     r.limitations.forEach((l) => lim.append(el("li", { text: l })));
     target.append(lim);

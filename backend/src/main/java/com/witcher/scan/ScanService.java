@@ -8,6 +8,7 @@ import com.witcher.analysis.RiskEngine;
 import com.witcher.analysis.Signal;
 import com.witcher.analysis.Verdict;
 import com.witcher.audit.AuditService;
+import com.witcher.neutralize.ContainmentAdvisor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,19 +33,22 @@ public class ScanService {
     private final ScanRepository repo;
     private final AuditService audit;
     private final ObjectMapper mapper;
+    private final ContainmentAdvisor containment;
 
-    public ScanService(RiskEngine engine, Redactor redactor, ScanRepository repo, AuditService audit, ObjectMapper mapper) {
+    public ScanService(RiskEngine engine, Redactor redactor, ScanRepository repo, AuditService audit,
+                       ObjectMapper mapper, ContainmentAdvisor containment) {
         this.engine = engine;
         this.redactor = redactor;
         this.repo = repo;
         this.audit = audit;
         this.mapper = mapper;
+        this.containment = containment;
     }
 
     public record ScanResult(UUID id, RiskEngine.InputType inputType, Verdict verdict, String label, String guidance,
                              int score, List<Signal> signals, List<String> hosts, String redactedExcerpt,
                              boolean stored, String engineVersion, long analysisMicros, Instant analyzedAt,
-                             List<String> limitations) {}
+                             List<String> limitations, ContainmentAdvisor.ContainmentPlan containment) {}
 
     @Transactional
     public ScanResult scan(UUID deviceId, RiskEngine.InputType type, String content, boolean store) {
@@ -61,7 +65,8 @@ public class ScanService {
         }
         audit.record(deviceId, "SCAN", type + ":" + a.verdict() + (store ? "" : ":not-stored"));
         return new ScanResult(store ? id : null, type, a.verdict(), a.verdict().label(), a.verdict().guidance(),
-                a.score(), a.signals(), a.hosts(), excerpt, store, RiskEngine.ENGINE_VERSION, micros, now, LIMITATIONS);
+                a.score(), a.signals(), a.hosts(), excerpt, store, RiskEngine.ENGINE_VERSION, micros, now, LIMITATIONS,
+                containment.plan(a.verdict(), a.signals(), a.hosts()));
     }
 
     public List<ScanResult> history(UUID deviceId, int limit) {
@@ -71,6 +76,26 @@ public class ScanService {
 
     public Optional<ScanResult> get(UUID deviceId, UUID scanId) {
         return repo.findByIdAndDeviceId(scanId, deviceId).map(this::toResult);
+    }
+
+    /**
+     * Hosts flagged across this device's stored High-risk / Suspicious scans, as a hosts-file.
+     * This is the artifact the user applies to their own device or router to neutralise the domains.
+     */
+    public String blocklist(UUID deviceId) {
+        var hosts = new java.util.LinkedHashSet<String>();
+        for (ScanResult s : history(deviceId, 100)) {
+            if ((s.verdict() == Verdict.HIGH_RISK || s.verdict() == Verdict.SUSPICIOUS) && !s.containment().blockedHosts().isEmpty()) {
+                hosts.addAll(s.containment().blockedHosts());
+            }
+        }
+        StringBuilder sb = new StringBuilder("# WITCHER local blocklist — generated ").append(Instant.now())
+                .append("\n# Apply on THIS device (hosts file) or your router's DNS filter. Reversible: delete the lines.\n");
+        for (String h : hosts) {
+            if (h.isBlank() || h.matches(".*[\\s#].*")) continue; // never emit a malformed host line
+            sb.append("0.0.0.0 ").append(h).append('\n');
+        }
+        return sb.toString();
     }
 
     public Map<Verdict, Long> counts(UUID deviceId) {
@@ -88,9 +113,10 @@ public class ScanService {
 
     private ScanResult toResult(ScanRecord r) {
         List<String> hosts = r.getHosts() == null || r.getHosts().isEmpty() ? List.of() : List.of(r.getHosts().split(","));
+        List<Signal> signals = fromJson(r.getSignalsJson());
         return new ScanResult(r.getId(), r.getInputType(), r.getVerdict(), r.getVerdict().label(), r.getVerdict().guidance(),
-                r.getScore(), fromJson(r.getSignalsJson()), hosts, r.getRedactedExcerpt(), true, r.getEngineVersion(),
-                -1, r.getCreatedAt(), LIMITATIONS);
+                r.getScore(), signals, hosts, r.getRedactedExcerpt(), true, r.getEngineVersion(),
+                -1, r.getCreatedAt(), LIMITATIONS, containment.plan(r.getVerdict(), signals, hosts));
     }
 
     /** URLs lose their query string and fragment (often carry tokens or personal data) before redaction. */

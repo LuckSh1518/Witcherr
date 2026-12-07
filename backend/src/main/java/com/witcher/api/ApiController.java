@@ -117,6 +117,15 @@ public class ApiController {
         return Map.of("deleted", scans.deleteHistory(d.getId()));
     }
 
+    @Operation(summary = "Local blocklist (hosts file) of flagged domains, to apply on this device or router",
+            security = @SecurityRequirement(name = "deviceToken"))
+    @GetMapping(value = "/blocklist", produces = "text/plain")
+    public ResponseEntity<String> blocklist(@Parameter(hidden = true) @RequestAttribute(DeviceAuthFilter.DEVICE_ATTR) Device d) {
+        return ResponseEntity.ok()
+                .header("Content-Disposition", "attachment; filename=\"witcher-blocklist.txt\"")
+                .body(scans.blocklist(d.getId()));
+    }
+
     // ---- command centre --------------------------------------------------------------------
 
     public record AuditView(String action, String detail, Instant at) {}

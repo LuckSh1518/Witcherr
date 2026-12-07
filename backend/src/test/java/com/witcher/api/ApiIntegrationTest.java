@@ -59,6 +59,22 @@ class ApiIntegrationTest {
     }
 
     @Test
+    void scanReturnsContainmentAndBlocklistDownloads() throws Exception {
+        String token = register();
+        mvc.perform(post("/api/v1/scans").header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"type\":\"URL\",\"content\":\"http://login.phish.test/verify\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.containment.threatContainable").value(true))
+                .andExpect(jsonPath("$.containment.blockedHosts[0]").value("login.phish.test"));
+        String list = mvc.perform(get("/api/v1/blocklist").header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Disposition", org.hamcrest.Matchers.containsString("witcher-blocklist.txt")))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(list).contains("0.0.0.0 login.phish.test");
+    }
+
+    @Test
     void storeHistoryFalseKeepsNothing() throws Exception {
         String token = register();
         mvc.perform(post("/api/v1/scans").header("Authorization", "Bearer " + token)
