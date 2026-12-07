@@ -24,6 +24,22 @@ A privacy-first scam, phishing and malicious-link analysis platform. This reposi
 
 ---
 
+## Screenshots
+
+**Scan result**: a fake bank-KYC SMS is flagged *High risk*, with each signal's evidence, the domain blocked on this device, and the steps to neutralise it.
+
+![Scan result for a KYC/OTP scam message](docs/screenshots/02-scan-result.png)
+
+**Command centre**: verdict counts, redacted scan history (note `[REDACTED-OTP]` / `[REDACTED-PHONE]`), module status and the audit timeline.
+
+![Command centre dashboard](docs/screenshots/03-dashboard.png)
+
+**First visit**: register a browser as a device. The emergency checklist is available without registering.
+
+![Device registration and emergency checklist](docs/screenshots/01-register.png)
+
+---
+
 ## Architecture
 
 ```
