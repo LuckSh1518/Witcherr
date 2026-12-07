@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WITCHER · Command centre</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">◆</span>
+    <div>
+      <h1>WITCHER</h1>
+      <p class="tag">See the threat. Understand it. Stop what you can.</p>
+    </div>
+  </div>
+  <div id="device-pill" class="pill hidden"></div>
+</header>
+
+<main>
+  <section id="register" class="card hidden">
+    <h2>Register this browser</h2>
+    <p class="muted">You get a device token. WITCHER stores only its hash, and your scans stay tied to this device.</p>
+    <form id="register-form" class="row">
+      <input id="device-name" maxlength="60" required placeholder="Device name, e.g. My laptop" aria-label="Device name">
+      <button type="submit">Register</button>
+    </form>
+    <p id="register-error" class="error" role="alert"></p>
+  </section>
+
+  <div id="app" class="hidden">
+    <section class="card">
+      <h2>Check a message, ad or link</h2>
+      <form id="scan-form">
+        <div class="tabs" role="radiogroup" aria-label="Input type">
+          <label><input type="radio" name="type" value="TEXT" checked> Message / ad text</label>
+          <label><input type="radio" name="type" value="URL"> Single link</label>
+        </div>
+        <textarea id="content" maxlength="10000" rows="6" required
+                  placeholder="Paste a suspicious SMS, WhatsApp message, job offer, ad or link…"></textarea>
+        <div class="row between">
+          <label class="muted small"><input type="checkbox" id="store" checked> Save a redacted copy to my history</label>
+          <button type="submit" id="scan-btn">Analyse</button>
+        </div>
+        <p class="muted small">Analysed with local rules only. Links are not opened. OTPs, card numbers, phone numbers and IDs are redacted before anything is saved.</p>
+      </form>
+      <p id="scan-error" class="error" role="alert"></p>
+      <div id="sword" class="sword hidden" role="status" aria-label="WITCHER is analysing">
+        <svg viewBox="0 0 120 120" width="88" height="88" aria-hidden="true">
+          <g class="blade-group">
+            <polygon class="blade" points="60,8 66,66 60,78 54,66"/>
+            <rect class="guard" x="44" y="76" width="32" height="7" rx="2"/>
+            <rect class="grip" x="56" y="83" width="8" height="20" rx="3"/>
+            <circle class="pommel" cx="60" cy="107" r="6"/>
+          </g>
+          <circle class="spark" cx="60" cy="8" r="4"/>
+        </svg>
+        <p class="small muted" id="sword-text">Unsheathing the blade…</p>
+      </div>
+      <div id="result" class="hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="grid4" id="counts"></section>
+
+    <div class="cols">
+      <section class="card">
+        <div class="row between">
+          <h2>Recent scans</h2>
+          <button id="delete-history" class="ghost small">Delete history</button>
+        </div>
+        <ul id="history" class="list"></ul>
+      </section>
+      <section class="card">
+        <h2>Protection status</h2>
+        <ul id="modules" class="list"></ul>
+        <h2 class="mt">Activity timeline</h2>
+        <ul id="timeline" class="list small"></ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="card emergency" id="emergency">
+    <h2>Emergency: lost money or got hacked?</h2>
+    <div id="checklists"></div>
+  </section>
+</main>
+
+<footer>
+  WITCHER MVP. A result without warnings is not a guarantee of safety. Not affiliated with any bank or government body.
+  · <a href="/swagger-ui.html">API docs</a>
+  · <a href="#" id="forget">Forget this device</a>
+</footer>
+</body>
+</html>

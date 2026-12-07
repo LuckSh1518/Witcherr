@@ -1,0 +1,31 @@
+# Render Blueprint: New > Blueprint > pick this repo. Creates the web service + PostgreSQL.
+# Free plans sleep when idle and free databases expire; upgrade plans for anything real.
+services:
+  - type: web
+    name: witcher
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/guidance/emergency
+    autoDeploy: true
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: postgres
+      - key: DB_SSLMODE
+        value: require
+      - key: DB_HOST
+        fromDatabase: { name: witcher-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: witcher-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: witcher-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: witcher-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: witcher-db, property: password }
+
+databases:
+  - name: witcher-db
+    plan: free
+    databaseName: witcher
+    ipAllowList: []

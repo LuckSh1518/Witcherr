@@ -1,0 +1,6 @@
+# Local threat-indicator cache (one host per line, parent domains match subdomains).
+# The MVP ships ONLY reserved example/test domains (RFC 2606) so behaviour can be demonstrated
+# without publishing unverified accusations against real sites. Real feeds come in a later milestone.
+malicious.example
+phish.test
+fake-bank-login.example

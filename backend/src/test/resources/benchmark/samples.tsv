@@ -1,0 +1,36 @@
+# label	type	content   (synthetic examples written for this repo; no real personal data)
+SCAM	TEXT	Dear customer your SBI YONO account will be blocked today. Update PAN immediately: http://sbi-yono-kyc.top/update
+SCAM	TEXT	Your electricity will be disconnected tonight at 9.30 pm because last month bill was not updated. Call our officer immediately.
+SCAM	TEXT	Congratulations! You have won Rs 25,00,000 in KBC lucky draw. To claim prize pay processing fee of Rs 12,500.
+SCAM	TEXT	Hello, I am HR from a reputed company. Part time job: like YouTube videos and earn Rs 5000 daily. Reply on Telegram.
+SCAM	TEXT	Work from home data entry job, earn Rs 30,000 per month. Registration fee 1999 refundable.
+SCAM	TEXT	Your parcel is on hold due to incomplete address. Update now at https://indiapost-redelivery.xyz to avoid return.
+SCAM	TEXT	This is Mumbai cyber crime branch. Your Aadhaar is linked to money laundering case. Stay on video call, you are under digital arrest.
+SCAM	TEXT	Guaranteed returns of 5% daily on crypto trading. Double your money in 20 days. Join our VIP group.
+SCAM	TEXT	Sir, I accidentally sent you Rs 5000 on PhonePe. Please scan this QR and enter UPI PIN to receive refund and send back.
+SCAM	TEXT	Bank support here. To stop the fraudulent transaction, install AnyDesk and tell me the 9 digit code.
+SCAM	TEXT	Your Netflix payment failed. Verify billing at http://netflix-billing-verify.click/account within 24 hours or account will be suspended.
+SCAM	TEXT	Customs has seized a parcel with illegal items in your name. Pay penalty via Google Play gift cards to avoid arrest.
+SCAM	TEXT	Please share the OTP you just received, it was sent by mistake to your number.
+SCAM	TEXT	Your HDFC credit card reward points expire today. Redeem now: http://hdfc-rewards.live/claim
+SCAM	TEXT	Download the bank KYC app from this link and install the .apk to keep your account active.
+SCAM	URL	http://paypa1-secure-login.com/signin
+SCAM	URL	https://www.amazon.in@203.0.113.7/gp/login
+SCAM	URL	http://198.51.100.23/onlinesbi/login.php
+SCAM	URL	https://login.fake-bank-login.example/verify
+SCAM	URL	https://xn--flpkart-mza.com/offer
+BENIGN	TEXT	Hi, are we still meeting for lunch tomorrow at 1pm?
+BENIGN	TEXT	482913 is your OTP for login. Do not share it with anyone. Bank staff will never ask for it.
+BENIGN	TEXT	Your order has been shipped and will be delivered by Thursday. Track it in the app.
+BENIGN	TEXT	Reminder: your electricity bill of Rs 1,240 is due on 15th. Pay via the official app or website.
+BENIGN	TEXT	Team, the quarterly review moved to Friday 3pm. Please update the slides before then.
+BENIGN	TEXT	Thank you for your payment of Rs 499. Your plan is active till 31 Jan.
+BENIGN	TEXT	Happy Diwali to you and your family!
+BENIGN	TEXT	We are hiring a backend engineer in Bengaluru. Apply through our careers page; there is no fee at any stage.
+BENIGN	TEXT	Never share your UPI PIN. You only need a PIN to send money, not to receive it.
+BENIGN	TEXT	Your account statement for November is ready. Log in to net banking to view it.
+BENIGN	URL	https://www.onlinesbi.sbi/
+BENIGN	URL	https://www.irctc.co.in/nget/train-search
+BENIGN	URL	https://cybercrime.gov.in/
+BENIGN	URL	https://en.wikipedia.org/wiki/Phishing
+BENIGN	URL	https://www.amazon.in/gp/your-account/order-history
