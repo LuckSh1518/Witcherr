@@ -1,10 +1,17 @@
-# Render Blueprint: New > Blueprint > pick this repo. Creates the web service + PostgreSQL.
-# Free plans sleep when idle and free databases expire; upgrade plans for anything real.
+# Render Blueprint — one-click deploy of WITCHER as a Docker web service.
+#
+# Database: uses an external, free and non-expiring PostgreSQL (e.g. Neon — neon.tech).
+# Render's own free Postgres expires 30 days after creation, so it is not used here.
+# At deploy time Render asks for the DB_* values below; copy them from your Neon project's
+# connection details (host, database, user, password).
+#
+# Free web services sleep after ~15 min idle; the first visit after that takes ~1 min to wake.
 services:
   - type: web
     name: witcher
     runtime: docker
     plan: free
+    region: singapore
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/v1/guidance/emergency
     autoDeploy: true
@@ -13,19 +20,13 @@ services:
         value: postgres
       - key: DB_SSLMODE
         value: require
-      - key: DB_HOST
-        fromDatabase: { name: witcher-db, property: host }
       - key: DB_PORT
-        fromDatabase: { name: witcher-db, property: port }
+        value: "5432"
+      - key: DB_HOST
+        sync: false
       - key: DB_NAME
-        fromDatabase: { name: witcher-db, property: database }
+        sync: false
       - key: DB_USER
-        fromDatabase: { name: witcher-db, property: user }
+        sync: false
       - key: DB_PASSWORD
-        fromDatabase: { name: witcher-db, property: password }
-
-databases:
-  - name: witcher-db
-    plan: free
-    databaseName: witcher
-    ipAllowList: []
+        sync: false
