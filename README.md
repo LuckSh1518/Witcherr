@@ -94,7 +94,16 @@ mvn verify
 
 ## Deploy
 
-A multi-stage [`Dockerfile`](Dockerfile) (non-root, JRE-only) and a [`render.yaml`](render.yaml) blueprint are included (web service + managed PostgreSQL). CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs tests, the benchmark, and a Docker build on every push.
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/LuckSh1518/Witcherr)
+
+A multi-stage [`Dockerfile`](Dockerfile) (non-root, JRE-only) and a [`render.yaml`](render.yaml) blueprint are included: a free Render web service backed by a free, non-expiring external PostgreSQL such as [Neon](https://neon.tech). Render's own free Postgres expires after 30 days, so it is not used.
+
+**Deploy in ~10 minutes**
+1. Create a free Neon project and copy its connection details (host, database, user, password).
+2. Click **Deploy to Render** above and paste those four values when asked.
+3. Wait for the Docker build; Render gives you a `https://witcher-xxxx.onrender.com` URL.
+
+Free web services sleep after ~15 minutes idle; the first request after that takes about a minute. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs tests, the benchmark, and a Docker build on every push.
 
 Production config is entirely environment-driven (`SPRING_PROFILES_ACTIVE=postgres`, `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, …). **No secrets are committed.**
 
